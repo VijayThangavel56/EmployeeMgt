@@ -1,0 +1,246 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .snap-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px 14px;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(15,23,42,.05);
+        transition: box-shadow .2s, transform .2s;
+    }
+
+        .snap-card:hover {
+            box-shadow: 0 4px 16px rgba(15,23,42,.08);
+            transform: translateY(-2px);
+        }
+
+        .snap-card .snap-icon {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .snap-card h6 {
+            font-size: .78rem;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0 0 4px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .snap-card .snap-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .snap-card small {
+            font-size: .72rem;
+            color: #94a3b8;
+        }
+
+    .panel {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(15,23,42,.05);
+    }
+
+    .panel-head {
+        padding: 12px 18px;
+        border-bottom: 1px solid #f1f5f9;
+        background: #f8fafc;
+        font-size: .85rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .panel-body {
+        padding: 16px 18px;
+    }
+
+    .act-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: .855rem;
+        color: #475569;
+    }
+
+        .act-item:last-child {
+            border-bottom: none;
+        }
+
+        .act-item i {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .act-item .act-time {
+            margin-left: auto;
+            font-size: .72rem;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+</style>
+
+<!-- Header -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 style="font-size:1.3rem; font-weight:700; color:#0f172a; margin:0;">Dashboard</h1>
+    <small class="text-muted" id="liveDate"></small>
+</div>
+
+<!-- Snapshot Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md">
+        <div class="snap-card">
+            <div class="snap-icon text-primary"><i class="bi bi-people-fill"></i></div>
+            <h6>Employees</h6>
+            <div class="snap-val">160</div>
+            <small>120 Active</small>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="snap-card">
+            <div class="snap-icon text-success"><i class="bi bi-diagram-3-fill"></i></div>
+            <h6>Departments</h6>
+            <div class="snap-val">12</div>
+            <small>&nbsp;</small>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="snap-card">
+            <div class="snap-icon text-warning"><i class="bi bi-building"></i></div>
+            <h6>Companies</h6>
+            <div class="snap-val">5</div>
+            <small>&nbsp;</small>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="snap-card">
+            <div class="snap-icon text-info"><i class="bi bi-person-dash-fill"></i></div>
+            <h6>On Leave</h6>
+            <div class="snap-val">14</div>
+            <small>&nbsp;</small>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="snap-card">
+            <div class="snap-icon text-danger"><i class="bi bi-exclamation-circle-fill"></i></div>
+            <h6>Pending</h6>
+            <div class="snap-val">3</div>
+            <small>Requests</small>
+        </div>
+    </div>
+</div>
+
+<!-- Charts + Activity -->
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="panel">
+            <div class="panel-head">Employees by Department</div>
+            <div class="panel-body">
+                <canvas id="employeeByDeptChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel">
+            <div class="panel-head">Employee Growth</div>
+            <div class="panel-body">
+                <canvas id="employeeGrowthChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel">
+            <div class="panel-head">Recent Activity</div>
+            <div class="panel-body">
+                <div class="act-item">
+                    <i class="bi bi-person-plus text-primary"></i>
+                    <span><strong>John Doe</strong> added to IT</span>
+                    <span class="act-time">2h ago</span>
+                </div>
+                <div class="act-item">
+                    <i class="bi bi-building text-warning"></i>
+                    <span><strong>TechCorp</strong> registered</span>
+                    <span class="act-time">5h ago</span>
+                </div>
+                <div class="act-item">
+                    <i class="bi bi-diagram-3 text-success"></i>
+                    <span><strong>HR Dept</strong> updated</span>
+                    <span class="act-time">Yesterday</span>
+                </div>
+                <div class="act-item">
+                    <i class="bi bi-envelope-exclamation text-danger"></i>
+                    <span><strong>Priya R.</strong> leave pending</span>
+                    <span class="act-time">Yesterday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.getElementById('liveDate').textContent =
+            new Date().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+        new Chart(document.getElementById('employeeByDeptChart'), {
+            type: 'bar',
+            data: {
+                labels: ['IT','HR','Finance','Mktg','Ops','Sales'],
+                datasets: [{
+                    data: [40,20,25,15,30,30],
+                    backgroundColor: ['#2563eb','#059669','#d97706','#db2777','#0891b2','#7c3aed'],
+                    borderRadius: 5,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { stepSize: 10 } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('employeeGrowthChart'), {
+            type: 'line',
+            data: {
+                labels: ['Sep','Oct','Nov','Dec','Jan','Feb'],
+                datasets: [{
+                    label: 'Employees',
+                    data: [120,130,140,150,155,160],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37,99,235,.08)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#2563eb',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { grid: { color: '#f1f5f9' }, border: { display: false } }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EmployeeMgt.Domain/EmployeeMgt.Domain.csproj" />
+  <Project Path="EmployeeMgt.Infrastructure/EmployeeMgt.Infrastructure.csproj" />
+  <Project Path="EmployeeMgt.Web/EmployeeMgt.Web.csproj" />
+  <Project Path="EmployeeMgt.Application/EmployeeMgt.Application.csproj" />
+</Solution>
